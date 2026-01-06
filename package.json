@@ -1,0 +1,23 @@
+{
+  "name": "typescript-error-handling-playground",
+  "version": "0.0.2",
+  "description": "",
+  "author": "Yassine",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.ts",
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsgo"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "@typescript/native-preview": "^7.0.0-dev.20260106.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "neverthrow": "^8.2.0"
+  }
+}
