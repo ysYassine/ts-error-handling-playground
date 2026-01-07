@@ -1,4 +1,4 @@
-import { doB } from "./functions/do-b.ts";
+import { functionB } from "./functions/function-b.ts";
 
-const result = doB();
+const result = functionB();
 console.dir(result, { depth: null });

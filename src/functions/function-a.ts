@@ -2,27 +2,30 @@ import { CustomError } from "../utils/custom-error.ts";
 import { Result, err, ok } from "neverthrow";
 import { randomBoolean } from "../utils/utils.ts";
 
-export type DoAErrorMetadata =
+export type FunctionAErrorMetadata =
   | { readonly type: "CONNECTION_ERROR" }
   | {
       readonly type: "HTTP_ERROR";
       response: { statusCode: number; body: object };
     };
 
-export class DoAError extends CustomError<"DoAError", DoAErrorMetadata> {
-  constructor(metadata: DoAErrorMetadata) {
-    super({ name: "DoAError", metadata, cause: undefined });
+export class FunctionAError extends CustomError<
+  "FunctionAError",
+  FunctionAErrorMetadata
+> {
+  constructor(metadata: FunctionAErrorMetadata) {
+    super({ name: "FunctionAError", metadata, cause: undefined });
   }
 }
 
-export function doA(): Result<string, DoAError> {
+export function functionA(): Result<string, FunctionAError> {
   const isOk = randomBoolean();
   if (isOk) {
     return ok("A");
   }
 
   const isConnectionError = randomBoolean();
-  const errorMetadata: DoAErrorMetadata = isConnectionError
+  const errorMetadata: FunctionAErrorMetadata = isConnectionError
     ? {
         type: "CONNECTION_ERROR",
       }
@@ -33,5 +36,5 @@ export function doA(): Result<string, DoAError> {
           body: { message: "Internal server error" },
         },
       };
-  return err(new DoAError(errorMetadata));
+  return err(new FunctionAError(errorMetadata));
 }
